@@ -1,0 +1,10 @@
+feature,coef_log,pct_change_per_1sd
+temp_c,-0.602,-45.2
+humidity_pct,-0.182,-16.7
+mixing_height_m,-0.165,-15.2
+pressure_hpa,-0.136,-12.7
+precip_mm,-0.105,-9.9
+temp_min_c,-0.09,-8.6
+snow_depth_m,0.029,2.9
+wind_ms,0.06,6.2
+calm_hours,0.083,8.6

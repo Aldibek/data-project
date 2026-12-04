@@ -1,0 +1,14 @@
+feature,importance,std
+log_pm25_yesterday,0.08,0.015
+mixing_height_m,0.057,0.018
+day_of_year_cos,0.054,0.019
+precip_mm,0.034,0.01
+pressure_hpa,0.025,0.007
+temp_min_c,0.013,0.016
+day_of_year_sin,0.01,0.004
+snow_depth_m,0.006,0.002
+is_weekend,0.0,0.0
+calm_hours,-0.004,0.002
+wind_ms,-0.009,0.005
+humidity_pct,-0.015,0.004
+temp_c,-0.024,0.008

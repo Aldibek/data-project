@@ -1,0 +1,9 @@
+,all_days,heating_season_only
+temp_c,-0.73,-0.58
+wind_ms,-0.15,-0.05
+calm_hours,0.2,0.1
+mixing_height_m,-0.77,-0.65
+humidity_pct,0.38,-0.07
+pressure_hpa,0.47,0.13
+precip_mm,-0.17,-0.47
+snow_depth_m,0.67,0.4
