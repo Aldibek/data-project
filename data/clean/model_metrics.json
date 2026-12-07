@@ -1,0 +1,109 @@
+{
+ "setup": {
+  "cells": 86,
+  "months": 647,
+  "target": "USGS M>=4.7",
+  "positive_rate_test": 0.0081,
+  "train": "1978-2012",
+  "test": "2013-2026",
+  "n_test": 14362,
+  "positives_test": 116
+ },
+ "validation_pr_auc_2005_2012": {
+  "logistic regression": 0.0378,
+  "gradient boosting": 0.0368,
+  "baseline: historical rate": 0.0355
+ },
+ "chosen_model": "logistic regression",
+ "test": {
+  "baseline: historical rate": {
+   "roc_auc": 0.8046,
+   "pr_auc": 0.0277,
+   "brier": 0.008,
+   "recall_top5pct": 0.2241,
+   "precision_top5pct": 0.0362,
+   "roc_auc_quiet_cells_only": 0.8537
+  },
+  "logistic regression": {
+   "roc_auc": 0.825,
+   "pr_auc": 0.0739,
+   "brier": 0.0078,
+   "recall_top5pct": 0.2845,
+   "precision_top5pct": 0.046,
+   "brier_skill_vs_baseline": 0.025,
+   "roc_auc_quiet_cells_only": 0.853
+  },
+  "gradient boosting": {
+   "roc_auc": 0.8281,
+   "pr_auc": 0.0373,
+   "brier": 0.0079,
+   "recall_top5pct": 0.2586,
+   "precision_top5pct": 0.0418,
+   "brier_skill_vs_baseline": 0.0082,
+   "roc_auc_quiet_cells_only": 0.8696
+  }
+ },
+ "bootstrap_pr_auc_gain_chosen_vs_baseline": {
+  "mean": 0.0474,
+  "ci95": [
+   0.0114,
+   0.0872
+  ]
+ },
+ "test_without_2024": {
+  "baseline: historical rate": {
+   "roc_auc": 0.8051,
+   "pr_auc": 0.0282,
+   "brier": 0.0078,
+   "recall_top5pct": 0.2381,
+   "precision_top5pct": 0.0375
+  },
+  "logistic regression": {
+   "roc_auc": 0.8195,
+   "pr_auc": 0.0465,
+   "brier": 0.0077,
+   "recall_top5pct": 0.2571,
+   "precision_top5pct": 0.0405,
+   "brier_skill_vs_baseline": 0.0088
+  },
+  "gradient boosting": {
+   "roc_auc": 0.8264,
+   "pr_auc": 0.0353,
+   "brier": 0.0077,
+   "recall_top5pct": 0.2476,
+   "precision_top5pct": 0.039,
+   "brier_skill_vs_baseline": 0.0061
+  }
+ },
+ "surprise_events": {
+  "n": 31,
+  "share_of_all_test_events": 0.267,
+  "caught_in_top5pct | baseline: historical rate": 5,
+  "caught_in_top5pct | logistic regression": 5,
+  "caught_in_top5pct | gradient boosting": 5
+ },
+ "permutation_importance_chosen": {
+  "n_1m": 0.0203,
+  "months_since_last": 0.0176,
+  "hist_rate": 0.0165,
+  "n_12m": 0.0094,
+  "maxmag_12m": 0.0034,
+  "n_60m": 0.0017,
+  "neigh_n_12m": 0.0007,
+  "neigh_maxmag_3m": 0.0007,
+  "neigh_n_3m": 0.0004,
+  "n_3m": -0.002
+ },
+ "logistic_coefficients_standardised": {
+  "n_1m": 0.05,
+  "n_3m": 0.057,
+  "n_12m": 0.14,
+  "n_60m": 0.054,
+  "maxmag_12m": -0.135,
+  "months_since_last": -0.698,
+  "hist_rate": 0.335,
+  "neigh_n_3m": 0.018,
+  "neigh_n_12m": 0.051,
+  "neigh_maxmag_3m": 0.016
+ }
+}

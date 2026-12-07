@@ -1,0 +1,6 @@
+,mag,depth_km,dist_almaty_km,pop_within_100km,year
+mag,1.0,0.34,0.08,-0.22,-0.7
+depth_km,0.34,1.0,0.24,-0.13,-0.49
+dist_almaty_km,0.08,0.24,1.0,0.1,-0.13
+pop_within_100km,-0.22,-0.13,0.1,1.0,0.11
+year,-0.7,-0.49,-0.13,0.11,1.0

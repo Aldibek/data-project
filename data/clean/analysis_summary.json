@@ -1,0 +1,203 @@
+{
+ "n_events": 6932,
+ "by_source": {
+  "emsc_only": 4275,
+  "usgs_only": 1580,
+  "both": 1077
+ },
+ "mag_describe": {
+  "count": 6932.0,
+  "mean": 3.75,
+  "std": 0.82,
+  "min": 1.3,
+  "25%": 3.1,
+  "50%": 3.9,
+  "75%": 4.4,
+  "max": 7.3
+ },
+ "depth_describe_measured_only": {
+  "count": 1843.0,
+  "mean": 26.5,
+  "std": 20.7,
+  "min": 0.3,
+  "25%": 8.0,
+  "50%": 20.0,
+  "75%": 42.4,
+  "max": 100.0
+ },
+ "largest": [
+  {
+   "time": "1974-08-11 01:13:55.500000+00:00",
+   "mag": "7.3",
+   "place": "134 km E of Kyzyl-Eshme, Kyrgyzstan",
+   "dist_almaty_km": "494.658"
+  },
+  {
+   "time": "1992-08-19 02:04:37.410000+00:00",
+   "mag": "7.3",
+   "place": "60 km ENE of Toktogul, Kyrgyzstan",
+   "dist_almaty_km": "301.623"
+  },
+  {
+   "time": "1978-03-24 21:05:48.200000+00:00",
+   "mag": "7.1",
+   "place": "23 km ENE of Tyup, Kyrgyzstan",
+   "dist_almaty_km": "141.775"
+  },
+  {
+   "time": "1985-08-23 12:41:56.160000+00:00",
+   "mag": "7.0",
+   "place": "66 km W of Kashgar, China",
+   "dist_almaty_km": "447.356"
+  },
+  {
+   "time": "2024-01-22 18:09:04.340000+00:00",
+   "mag": "7.0",
+   "place": "128 km WNW of Aykol, China",
+   "dist_almaty_km": "261.446"
+  }
+ ],
+ "trend_all_events_spearman": {
+  "rho": 0.877,
+  "p": 8.3e-19
+ },
+ "trend_usgs_m47_spearman": {
+  "rho": -0.091,
+  "p": 0.5
+ },
+ "usgs_m47_yearly_mean": 13.34,
+ "usgs_m47_dispersion_index": 4.62,
+ "completeness USGS 1973-2003": {
+  "Mc": 4.7,
+  "b_value": 1.15,
+  "b_se": 0.06,
+  "n_above_Mc": 404
+ },
+ "completeness USGS 2004-2026": {
+  "Mc": 4.6,
+  "b_value": 1.41,
+  "b_se": 0.07,
+  "n_above_Mc": 420
+ },
+ "Mc unified 2005-2026 (USGS + EMSC)": 3.2,
+ "catalogue_agreement": {
+  "n_matched": 1077,
+  "mean_mag_diff_usgs_minus_emsc": -0.052,
+  "sd_mag_diff": 0.271,
+  "paired_t": -6.36,
+  "paired_t_p": 3e-10,
+  "wilcoxon_p": 3.3e-17,
+  "share_abs_diff_ge_0.3": 0.235,
+  "pearson_r": 0.778,
+  "median_location_diff_km": 9.6,
+  "p90_location_diff_km": 33.1
+ },
+ "mag_diff_by_usgs_scale": {
+  "mb": {
+   "size": 921,
+   "mean": -0.025,
+   "std": 0.265
+  },
+  "ml": {
+   "size": 3,
+   "mean": -0.5,
+   "std": 0.436
+  },
+  "mw": {
+   "size": 151,
+   "mean": -0.207,
+   "std": 0.247
+  },
+  "unspecified": {
+   "size": 2,
+   "mean": -0.25,
+   "std": 0.071
+  }
+ },
+ "m45_since_2005_share_by_source": {
+  "both": 0.756,
+  "emsc_only": 0.185,
+  "usgs_only": 0.059
+ },
+ "corr_mag_depth_spearman_measured_depths": 0.34,
+ "corr_mag_depth_if_default_depths_kept": 0.51,
+ "city_exposure_top": [
+  {
+   "city": "Artux",
+   "country": "CN",
+   "population": 285000,
+   "m5_within_100km_since_1970": 64,
+   "largest_within_100km": 7.0
+  },
+  {
+   "city": "Kashgar",
+   "country": "CN",
+   "population": 506640,
+   "m5_within_100km_since_1970": 48,
+   "largest_within_100km": 7.0
+  },
+  {
+   "city": "Aqsu",
+   "country": "CN",
+   "population": 535657,
+   "m5_within_100km_since_1970": 33,
+   "largest_within_100km": 6.2
+  },
+  {
+   "city": "Osh",
+   "country": "KG",
+   "population": 322164,
+   "m5_within_100km_since_1970": 19,
+   "largest_within_100km": 6.2
+  },
+  {
+   "city": "Manas",
+   "country": "KG",
+   "population": 123239,
+   "m5_within_100km_since_1970": 19,
+   "largest_within_100km": 6.2
+  },
+  {
+   "city": "Tumxuk",
+   "country": "CN",
+   "population": 135727,
+   "m5_within_100km_since_1970": 16,
+   "largest_within_100km": 6.2
+  },
+  {
+   "city": "Andijon",
+   "country": "UZ",
+   "population": 747800,
+   "m5_within_100km_since_1970": 16,
+   "largest_within_100km": 6.2
+  },
+  {
+   "city": "Xincheng",
+   "country": "CN",
+   "population": 102752,
+   "m5_within_100km_since_1970": 11,
+   "largest_within_100km": 5.5
+  },
+  {
+   "city": "Namangan",
+   "country": "UZ",
+   "population": 713220,
+   "m5_within_100km_since_1970": 9,
+   "largest_within_100km": 6.2
+  },
+  {
+   "city": "Fergana",
+   "country": "UZ",
+   "population": 299200,
+   "m5_within_100km_since_1970": 9,
+   "largest_within_100km": 6.2
+  }
+ ],
+ "almaty": {
+  "population": 1977011,
+  "m5_within_100km_since_1970": 8,
+  "largest_within_100km": 6.4,
+  "nearest_m5_km": 45.0
+ },
+ "m5_total": 332
+}

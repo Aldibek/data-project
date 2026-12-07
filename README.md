@@ -1,55 +1,57 @@
-# Almaty smog: when, why, and can we see it coming?
+# Earthquakes around Almaty: from two raw catalogues to a data story
 
-CSS 330 final project - from raw data to data story.
+CSS 330 Data Wrangling and Visualization, final project.
 
-**Audience:** Almaty city administration (akimat) and residents who plan outdoor activity.
-**Question:** When is Almaty's air dangerous, what drives it, and can smog days be predicted a day ahead from the weather forecast?
+**Audience:** the Almaty city emergency department (people who decide where to run building checks and drills).
 
-## Data sources (both raw, combined by hour)
+**Questions**
+1. Is the region becoming more seismically active, or are we only recording more earthquakes?
+2. Do two international catalogues agree about the same earthquake?
+3. Which cities have the most strong earthquakes nearby?
+4. Can a model forecast where the next magnitude 4.7+ earthquake is likely? (advanced part)
+
+## Data sources and licences
 
 | Source | What | Access | Licence |
 |---|---|---|---|
-| [OpenAQ data archive](https://docs.openaq.org/aws/about), location 8876 "Almaty" | Hourly PM2.5 from the reference monitor (provider AirNow / US State Dept), Apr 2020 - Nov 2025, 1,555 daily `csv.gz` files | Public AWS S3 bucket `openaq-data-archive`, no key | OpenAQ CC BY 4.0; AirNow data is US-government public domain |
-| [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) | Hourly ERA5 reanalysis weather at the monitor's coordinates (temperature, humidity, pressure, wind, precipitation, snow, boundary-layer height) | Public API, no key | CC BY 4.0 (Open-Meteo), Copernicus ERA5 licence |
+| USGS ComCat | 3,018 events, 1970 to 1 Dec 2026, 500 km around Almaty | https://earthquake.usgs.gov/fdsnws/event/1/ | US Government work, public domain; cite USGS |
+| EMSC | 5,361 events, 2004 to 1 Dec 2026, 4.5 degree circle | https://www.seismicportal.eu/fdsnws/event/1/ | Open access; cite EMSC (check the current terms on seismicportal.eu before publishing) |
+| GeoNames cities5000 | 70,200 world cities with population | https://download.geonames.org/export/dump/ | CC BY 4.0 |
 
-No personal data. No scraping - both are official open-data endpoints.
+No personal data is collected. All three are official download services, no scraping.
 
 ## How to run
 
-```bash
+```
 pip install -r requirements.txt
-python 01_download.py                 # raw data -> data/raw/        (~3 min, needs internet)
-python 02_clean.py                    # cleaning -> data/clean/ + outputs/cleaning_log.csv
-python 03_analysis.py                 # statistics, tests, figures -> outputs/
-python 04_model.py                    # advanced part: prediction models -> outputs/
-python 05_export_tableau.py           # flat CSV for Tableau -> tableau/
-python 06_build_tableau_workbook.py   # writes tableau/almaty_air_dashboard.twb
+./run_all.sh
 ```
 
-Then open `tableau/almaty_air_dashboard.twb` in Tableau Desktop.
-The workbook stores the absolute path of the CSV; if you move the folder, rerun step 6 (or point Tableau to the CSV when it asks).
-
-## What was wrong with the raw data (full counts in `outputs/cleaning_log.csv`)
-
-| Problem | Rows | What we did |
+| Step | Script | Output |
 |---|---|---|
-| Everything is text; 7 of 10 columns are constants | 34,534 | cast types, dropped constants |
-| Timestamps mix `+06:00` and `+05:00` (Kazakhstan changed time zone in March 2024) | 34,534 | converted to UTC, then to `Asia/Almaty` local time |
-| Negative concentrations (down to -3) | 57 | set to NaN - physically impossible |
-| One-hour spikes (e.g. 12 -> 248 -> 16 in July) | 3 | set to NaN - sensor glitch; New Year fireworks kept |
-| Hours simply missing from the files (monitor offline for months in 2021-22) | 14,570 | full hourly grid built so gaps are visible |
-| Gaps of 1-2 hours | 655 | linear interpolation, flagged in `pm25_interpolated` |
-| Gaps over 2 hours | 13,975 | left empty - not invented |
-| Weather arrives as nested JSON, UTC, wind in km/h | 52,608 | flattened, joined on UTC hour, wind -> m/s |
-| Boundary-layer height missing Jan-Jun 2024 (API gap) | 4,368 | left empty |
-| Days with under 18 valid hours | 631 | daily mean not computed (75% completeness rule) |
+| 1 | `src/01_download.py` | `data/raw/` (three raw files, untouched) |
+| 2 | `src/02_clean.py` | `data/clean/catalog_clean.csv`, `cities_clean.csv`, `cleaning_log.md` |
+| 3 | `src/03_analysis.py` | `figures/01-05`, tables and `analysis_summary.json` in `data/clean/` |
+| 4 | `src/04_model.py` | `figures/06`, `data/clean/model_metrics.json`, `tableau/forecast_2026_12.csv` |
+| 5 | `src/05_build_tableau.py` | `tableau/earthquakes.csv`, `tableau/almaty_earthquakes.twb` |
 
-Result: 35,129 valid hours (72%), 1,416 valid days.
+The download step asks the services for data up to 1 Dec 2026, so results are reproducible; the agencies can still revise old events.
 
-## Files
+## Dashboard
 
-- `data/raw/` - untouched downloads; `data/clean/` - `almaty_hourly.csv`, `almaty_daily.csv`
-- `outputs/analysis_results.txt` - every number quoted in the report; `outputs/figures/` - 4 charts
-- `outputs/model_metrics.csv`, `linear_coefficients.csv`, `feature_importance.csv`, `predictions_daily.csv`
-- `tableau/almaty_air_dashboard.twb` + `almaty_air_tableau.csv` - interactive dashboard
-- `REPORT.md` - the short report
+Open `tableau/almaty_earthquakes.twb` in Tableau Desktop / Public 2026.3+. Keep the CSV files in the same folder.
+Two dashboards: **Seismic record** (KPIs, three filters, map, two trend charts, city ranking, catalogue agreement)
+and **Forecast** (probability map for December 2026, top cells, model quality).
+
+## What was wrong with the raw data
+
+See `data/clean/cleaning_log.md` for exact counts. Main problems: missing and zero magnitudes in USGS, different column
+names, time formats and separators, different study areas, mixed magnitude scales (mb, Mw, Ms, ML), default depth values
+written instead of measurements (73% of EMSC and 64% of USGS depths), impossible depths, and the same earthquake listed
+in both catalogues with different time, place and magnitude.
+
+## Limits
+
+- Earthquakes cannot be predicted. The model gives a monthly probability per 1x1 degree cell and mostly captures aftershock clustering.
+- Magnitudes of different scales are not converted to one scale.
+- Exposure uses city points from GeoNames, not building-level data.
